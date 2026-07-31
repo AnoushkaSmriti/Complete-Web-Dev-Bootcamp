@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conference Registration Form</title>
+    <style>
+        /* Disable arrows for number inputs */
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+
+
+        /* Style dropdown menu */
+        select {
+            width: 50%;
+            padding: 10px;
+            font-size: 1rem;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: #007BFF;
+            background-color: #fff;
+        }
+
+        small {
+            font-size: 0.9rem;
+            color: #666;
+        }
+    </style>
+    <script>
+        // Function to toggle the "Other" input field based on the checkbox
+        function toggleOtherInput() {
+            const otherCheckbox = document.getElementById("other");
+            const otherInput = document.getElementById("otherInput");
+            otherInput.disabled = !otherCheckbox.checked; // Enable if checked, disable otherwise
+            if (!otherCheckbox.checked) {
+                otherInput.value = ""; // Clear the input field when disabled
+            }
+        }
+    </script>
+</head>
+
+<body>
+    <h2>Conference Registration Form</h2>
+    <form action="backend.php" method="post">
+        <h3>Participant Details:</h3>
+        <div>
+            <label for="name">Full Name: </label>
+            <input type="text" name="myName" id="name" placeholder="Enter your full name.">
+        </div>
+        <br>
+        <div>
+            Email: <input type="email" name="myEmail" placeholder="example@domain.com.">
+        </div>
+        <br>
+        <div>
+            Phone Number: <input type="number" name="MyNumber" pattern="\d{10}" >
+        </div>
+        <br>
+        <div>
+            Age: <input type="number" name="MyAge" min="18" max="60">
+        </div>
+        <br>
+
+        <h3>Event Preferences:</h3>
+        <div>
+            <label for="events">Select Event:</label>
+            <br>
+            <select name="myEvent[]" id="events" multiple size="2">
+                <option value="cc">Coding Contest</option>
+                <option value="hack">Hackathon</option>
+                <option value="ppt">Paper Presentation</option>
+                <option value="robotics">Robotics Challenge</option>
+                <option value="ks">Keynote Session</option>
+            </select>
+            <br>
+            <small>Hold <strong>Ctrl</strong> (Windows) or <strong>Command</strong> (Mac) to select multiple
+                options.</small>
+            <br><br>
+        </div>
+
+        <h3>Accommodation Details:</h3>
+        <div>
+            <label>Select your accommodation type:</label>
+            <br>
+            <input type="radio" id="hostel" name="accommodation" value="hostel" required>
+            <label for="hostel">Hostel</label>
+            <br>
+            <input type="radio" id="hotel" name="accommodation" value="hotel">
+            <label for="hotel">Hotel</label>
+            <br>
+            <input type="radio" id="none" name="accommodation" value="none">
+            <label for="none">None</label>
+            <br><br>
+        </div>
+
+        <h3>Dietary Preferences:</h3>
+        <div>
+            <label>Select your dietary preferences:</label>
+            <br>
+            <input type="checkbox" id="vegetarian" name="dietary" value="vegetarian">
+            <label for="vegetarian">Vegetarian</label>
+            <br>
+            <input type="checkbox" id="nonVegetarian" name="dietary" value="nonVegetarian">
+            <label for="nonVegetarian">Non-Vegetarian</label>
+            <br>
+            <input type="checkbox" id="vegan" name="dietary" value="vegan">
+            <label for="vegan">Vegan</label>
+            <br>
+            <input type="checkbox" id="other" name="dietary" value="other" onchange="toggleOtherInput()">
+            <label for="other">Other (Specify below):</label>
+            <br>
+            <input type="text" id="otherInput" name="otherDietary" placeholder="Specify your preference" disabled>
+            <br><br>
+        </div>
+
+        <h3>Additional Information:</h3>
+        <div>
+            <label for="studentId">Upload your Student ID (PDF only, max 5 MB):</label>
+            <input type="file" id="studentId" name="studentId" accept="application/pdf" required>
+            <br><br>
+
+            <label for="comments">Comments/Requests (Optional, max 300 characters):</label>
+            <br>
+            <textarea id="comments" name="comments" rows="5" cols="40" maxlength="300"
+                placeholder="Write your comments or requests here..."></textarea>
+            <br><br>
+        </div>
+
+        <h3>Consent and Submission:</h3>
+        <div>
+            <input type="checkbox" id="consent" name="consent" required>
+            <label for="consent">I agree to the terms and conditions.</label>
+            <br><br>
+
+            <button type="submit">Submit</button>
+            <button type="reset">Reset</button>
+        </div>
+    </form>
+</body>
+
+</html>
